@@ -96,33 +96,6 @@ system, the key that triggers it, and the tests that cover it. A meta-test
 (`tests/mechanics-doc.test.ts`) keeps it honest in both directions: no dead test refs, no
 test suite left off the list, and no mechanic listed without coverage.
 
-## Experience Gained
-
-- Designed and shipped a complete CI/CD pipeline: typecheck + test + build on every PR,
-  SHA-pinned actions with least-privilege permissions, and a Pages deploy job that can
-  only run after tests pass on `main`.
-- Turned the design rules into an executable invariant test suite over the game content, so
-  an authoring mistake fails CI instead of surfacing in a playtest (it caught a whole region
-  authored in the wrong coordinate space before it was ever loaded).
-- Built a deterministic simulation core you can test headless (fixed-timestep loop, pure
-  timing math, combat decoupled through an event bus) with 404 unit/integration tests, including
-  capsule-vs-BVH physics regression tests that run in Node.
-- Built a browser automation QA harness (`?qa=1` + `window.__game.step`) and used it
-  to drive scripted end-to-end playthroughs, catching rendering, physics and UX bugs a
-  unit suite structurally cannot see.
-- Versioned the save schema with chained forward migrations, structural checks on untrusted
-  input, size caps, and corrupt-save recovery that never destroys data.
-- Built a character-animation system with a hard seam between a pure, headless-tested
-  semantic layer (locomotion states, per-input attack mappings, keyframe math) and a swappable
-  render driver. A downloadable rigged model replaces the procedural rig without touching the
-  game wiring, so the animation *logic* stays under unit test and the *rendering* sits behind
-  a four-method interface.
-- Applied the Strategy pattern end to end so that swap reaches everywhere: one interface with
-  two interchangeable implementations (a procedural skeleton and a downloadable GLB character over
-  a THREE `AnimationMixer`), chosen at one **composition root** shared by the open-world and
-  combat renderers. One runtime toggle re-skins the hero everywhere, including its per-input
-  sword combat, with zero changes to game logic (dependency inversion / program to an interface).
-
 ## Design lineage
 
 Derived from a personal JRPG design-research codex (162 mechanics across 34 games).
